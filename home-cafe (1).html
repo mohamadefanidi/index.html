@@ -1,0 +1,868 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>HOME CAFE — New Look • Same Irresistible Taste</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=Bebas+Neue&family=Montserrat:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --black: #0a0705;
+    --deep: #110e0a;
+    --card: rgba(255,255,255,0.04);
+    --card-border: rgba(255,200,100,0.12);
+    --neon-amber: #ffb347;
+    --neon-gold: #ffd700;
+    --neon-warm: #ff8c42;
+    --text: #f0e6d3;
+    --muted: rgba(240,230,211,0.5);
+    --glass: rgba(255,180,80,0.06);
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    background: var(--black);
+    color: var(--text);
+    font-family: 'Montserrat', sans-serif;
+    font-weight: 300;
+    overflow-x: hidden;
+    cursor: none;
+  }
+
+  /* CUSTOM CURSOR */
+  .cursor {
+    position: fixed;
+    width: 8px; height: 8px;
+    background: var(--neon-amber);
+    border-radius: 50%;
+    pointer-events: none;
+    z-index: 9999;
+    transform: translate(-50%, -50%);
+    transition: transform 0.1s;
+    box-shadow: 0 0 12px var(--neon-amber), 0 0 30px rgba(255,179,71,0.4);
+  }
+  .cursor-ring {
+    position: fixed;
+    width: 36px; height: 36px;
+    border: 1px solid rgba(255,179,71,0.4);
+    border-radius: 50%;
+    pointer-events: none;
+    z-index: 9998;
+    transform: translate(-50%, -50%);
+    transition: all 0.15s ease;
+  }
+
+  /* GRAIN OVERLAY */
+  body::before {
+    content: '';
+    position: fixed;
+    inset: 0;
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)' opacity='0.035'/%3E%3C/svg%3E");
+    pointer-events: none;
+    z-index: 1000;
+    opacity: 0.6;
+  }
+
+  /* ── HERO ── */
+  .hero {
+    position: relative;
+    height: 100svh;
+    min-height: 600px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+  }
+
+  .hero-bg {
+    position: absolute;
+    inset: 0;
+    background:
+      radial-gradient(ellipse 70% 60% at 50% 60%, rgba(180,90,20,0.35) 0%, transparent 70%),
+      radial-gradient(ellipse 40% 40% at 80% 20%, rgba(255,140,60,0.12) 0%, transparent 60%),
+      radial-gradient(ellipse 50% 50% at 20% 80%, rgba(255,100,20,0.08) 0%, transparent 60%),
+      linear-gradient(180deg, #0a0705 0%, #1a0f08 40%, #0d0805 100%);
+    animation: ambientPulse 8s ease-in-out infinite alternate;
+  }
+
+  @keyframes ambientPulse {
+    from { opacity: 0.85; }
+    to   { opacity: 1; }
+  }
+
+  /* Steam particles */
+  .steam {
+    position: absolute;
+    bottom: 30%;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 120px;
+    height: 200px;
+  }
+  .steam span {
+    position: absolute;
+    bottom: 0;
+    width: 2px;
+    border-radius: 2px;
+    background: linear-gradient(to top, rgba(255,179,71,0.6), transparent);
+    animation: steamRise 3s ease-in infinite;
+    filter: blur(1px);
+  }
+  .steam span:nth-child(1) { left: 30px; height: 80px; animation-delay: 0s; animation-duration: 3.2s; }
+  .steam span:nth-child(2) { left: 55px; height: 100px; animation-delay: 0.8s; animation-duration: 2.8s; }
+  .steam span:nth-child(3) { left: 80px; height: 70px; animation-delay: 1.5s; animation-duration: 3.5s; }
+  @keyframes steamRise {
+    0%   { opacity: 0; transform: translateY(0) translateX(0) scaleX(1); }
+    20%  { opacity: 0.8; }
+    80%  { opacity: 0.2; }
+    100% { opacity: 0; transform: translateY(-160px) translateX(20px) scaleX(3); }
+  }
+
+  /* Coffee cup SVG */
+  .cup-icon {
+    position: absolute;
+    bottom: 28%;
+    left: 50%;
+    transform: translateX(-50%);
+    animation: floatCup 4s ease-in-out infinite;
+  }
+  @keyframes floatCup {
+    0%, 100% { transform: translateX(-50%) translateY(0); }
+    50%       { transform: translateX(-50%) translateY(-10px); }
+  }
+
+  .hero-content {
+    position: relative;
+    z-index: 2;
+    text-align: center;
+    padding: 0 24px;
+  }
+
+  .hero-eyebrow {
+    font-family: 'Montserrat', sans-serif;
+    font-size: 10px;
+    letter-spacing: 0.4em;
+    color: var(--neon-amber);
+    text-transform: uppercase;
+    margin-bottom: 20px;
+    opacity: 0;
+    animation: fadeUp 1s 0.3s forwards;
+  }
+
+  .hero-title {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: clamp(72px, 22vw, 140px);
+    line-height: 0.9;
+    letter-spacing: 0.05em;
+    color: var(--text);
+    text-shadow:
+      0 0 60px rgba(255,179,71,0.3),
+      0 0 120px rgba(255,140,60,0.15);
+    opacity: 0;
+    animation: fadeUp 1s 0.5s forwards;
+  }
+
+  .hero-title span {
+    display: block;
+    color: var(--neon-amber);
+    text-shadow:
+      0 0 20px rgba(255,179,71,0.8),
+      0 0 60px rgba(255,179,71,0.4),
+      0 0 120px rgba(255,140,60,0.3);
+    animation: neonFlicker 6s 2s ease-in-out infinite;
+  }
+
+  @keyframes neonFlicker {
+    0%, 96%, 100% { opacity: 1; }
+    97%            { opacity: 0.7; }
+    98%            { opacity: 1; }
+    99%            { opacity: 0.5; }
+  }
+
+  .hero-tagline {
+    font-family: 'Cormorant Garamond', serif;
+    font-style: italic;
+    font-size: clamp(15px, 4vw, 22px);
+    color: var(--muted);
+    margin-top: 20px;
+    letter-spacing: 0.08em;
+    opacity: 0;
+    animation: fadeUp 1s 0.9s forwards;
+  }
+
+  .scroll-hint {
+    position: absolute;
+    bottom: 32px;
+    left: 50%;
+    transform: translateX(-50%);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 8px;
+    opacity: 0;
+    animation: fadeUp 1s 1.4s forwards;
+  }
+  .scroll-hint span {
+    font-size: 9px;
+    letter-spacing: 0.3em;
+    color: var(--muted);
+    text-transform: uppercase;
+  }
+  .scroll-line {
+    width: 1px;
+    height: 40px;
+    background: linear-gradient(to bottom, var(--neon-amber), transparent);
+    animation: scrollPulse 2s ease-in-out infinite;
+  }
+  @keyframes scrollPulse {
+    0%, 100% { transform: scaleY(1); opacity: 0.6; }
+    50%       { transform: scaleY(0.6); opacity: 1; }
+  }
+
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(24px); }
+    to   { opacity: 1; transform: translateY(0); }
+  }
+
+  /* ── SECTION BASE ── */
+  section {
+    padding: 90px 20px;
+    position: relative;
+  }
+
+  .section-label {
+    font-size: 9px;
+    letter-spacing: 0.5em;
+    color: var(--neon-amber);
+    text-transform: uppercase;
+    text-align: center;
+    margin-bottom: 12px;
+  }
+
+  .section-title {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: clamp(42px, 12vw, 80px);
+    text-align: center;
+    line-height: 1;
+    letter-spacing: 0.06em;
+    margin-bottom: 10px;
+    color: var(--text);
+  }
+
+  .section-divider {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 16px;
+    margin-bottom: 56px;
+  }
+  .section-divider::before,
+  .section-divider::after {
+    content: '';
+    height: 1px;
+    width: 60px;
+    background: linear-gradient(to right, transparent, var(--neon-amber));
+  }
+  .section-divider::after {
+    background: linear-gradient(to left, transparent, var(--neon-amber));
+  }
+  .divider-dot {
+    width: 4px; height: 4px;
+    background: var(--neon-amber);
+    border-radius: 50%;
+    box-shadow: 0 0 8px var(--neon-amber);
+  }
+
+  /* ── MENU CARDS ── */
+  .menu-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 14px;
+    max-width: 480px;
+    margin: 0 auto;
+  }
+
+  .menu-card {
+    background: var(--card);
+    border: 1px solid var(--card-border);
+    border-radius: 16px;
+    padding: 22px 18px;
+    backdrop-filter: blur(20px);
+    -webkit-backdrop-filter: blur(20px);
+    transition: all 0.4s cubic-bezier(0.23, 1, 0.32, 1);
+    position: relative;
+    overflow: hidden;
+  }
+
+  .menu-card::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: radial-gradient(ellipse at 50% 0%, rgba(255,179,71,0.08) 0%, transparent 70%);
+    opacity: 0;
+    transition: opacity 0.4s;
+  }
+
+  .menu-card:hover {
+    border-color: rgba(255,179,71,0.4);
+    transform: translateY(-4px);
+    box-shadow:
+      0 20px 40px rgba(0,0,0,0.4),
+      0 0 30px rgba(255,179,71,0.08),
+      inset 0 1px 0 rgba(255,179,71,0.15);
+  }
+  .menu-card:hover::before { opacity: 1; }
+
+  .card-emoji {
+    font-size: 28px;
+    margin-bottom: 12px;
+    display: block;
+    filter: drop-shadow(0 0 8px rgba(255,179,71,0.5));
+  }
+
+  .card-name {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 16px;
+    font-weight: 600;
+    color: var(--text);
+    margin-bottom: 6px;
+    line-height: 1.3;
+  }
+
+  .card-price {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 20px;
+    color: var(--neon-amber);
+    letter-spacing: 0.05em;
+    text-shadow: 0 0 12px rgba(255,179,71,0.5);
+  }
+
+  /* Wide card for full-width items */
+  .menu-card.wide {
+    grid-column: 1 / -1;
+  }
+
+  /* ── MOJITO SECTION ── */
+  .mojito-section {
+    background: linear-gradient(180deg, var(--black) 0%, #0d1208 50%, var(--black) 100%);
+  }
+
+  .mojito-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 14px;
+    max-width: 480px;
+    margin: 0 auto;
+  }
+
+  .mojito-card {
+    background: rgba(20,40,20,0.6);
+    border: 1px solid rgba(80,200,100,0.12);
+    border-radius: 16px;
+    padding: 22px 18px;
+    backdrop-filter: blur(20px);
+    -webkit-backdrop-filter: blur(20px);
+    transition: all 0.4s cubic-bezier(0.23, 1, 0.32, 1);
+    position: relative;
+    overflow: hidden;
+  }
+
+  .mojito-card[data-color="blue"] {
+    background: rgba(10,20,50,0.6);
+    border-color: rgba(80,140,255,0.15);
+  }
+  .mojito-card[data-color="red"] {
+    background: rgba(50,10,15,0.6);
+    border-color: rgba(255,80,100,0.15);
+  }
+  .mojito-card[data-color="pink"] {
+    background: rgba(50,15,30,0.6);
+    border-color: rgba(255,100,160,0.15);
+  }
+
+  .mojito-card:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 20px 40px rgba(0,0,0,0.5);
+  }
+  .mojito-card[data-color="blue"]:hover  { border-color: rgba(80,140,255,0.5); box-shadow: 0 20px 40px rgba(0,0,0,0.5), 0 0 30px rgba(80,140,255,0.1); }
+  .mojito-card[data-color="red"]:hover   { border-color: rgba(255,80,100,0.5); box-shadow: 0 20px 40px rgba(0,0,0,0.5), 0 0 30px rgba(255,80,100,0.1); }
+  .mojito-card:not([data-color]):hover   { border-color: rgba(80,200,100,0.5); box-shadow: 0 20px 40px rgba(0,0,0,0.5), 0 0 30px rgba(80,200,100,0.1); }
+  .mojito-card[data-color="pink"]:hover  { border-color: rgba(255,100,160,0.5); box-shadow: 0 20px 40px rgba(0,0,0,0.5), 0 0 30px rgba(255,100,160,0.1); }
+
+  .mojito-price {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 20px;
+    letter-spacing: 0.05em;
+  }
+  .mojito-card:not([data-color]) .mojito-price { color: #4cd97a; text-shadow: 0 0 12px rgba(76,217,122,0.5); }
+  .mojito-card[data-color="blue"]  .mojito-price { color: #7ab4ff; text-shadow: 0 0 12px rgba(122,180,255,0.5); }
+  .mojito-card[data-color="red"]   .mojito-price { color: #ff7a90; text-shadow: 0 0 12px rgba(255,122,144,0.5); }
+  .mojito-card[data-color="pink"]  .mojito-price { color: #ff7ab4; text-shadow: 0 0 12px rgba(255,122,180,0.5); }
+
+  /* ── JUICE SECTION ── */
+  .juice-section {
+    background: linear-gradient(180deg, var(--black) 0%, #100a00 50%, var(--black) 100%);
+  }
+
+  .juice-strip {
+    display: flex;
+    gap: 12px;
+    max-width: 480px;
+    margin: 0 auto;
+    overflow-x: auto;
+    padding: 4px 0 12px;
+    scrollbar-width: none;
+    -webkit-overflow-scrolling: touch;
+  }
+  .juice-strip::-webkit-scrollbar { display: none; }
+
+  .juice-pill {
+    flex: 0 0 auto;
+    padding: 18px 22px;
+    background: rgba(255,140,30,0.07);
+    border: 1px solid rgba(255,140,30,0.15);
+    border-radius: 50px;
+    text-align: center;
+    transition: all 0.35s cubic-bezier(0.23,1,0.32,1);
+    min-width: 100px;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .juice-pill::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: radial-gradient(circle at 50% 50%, rgba(255,140,30,0.15), transparent);
+    opacity: 0;
+    transition: opacity 0.35s;
+  }
+
+  .juice-pill:hover {
+    border-color: rgba(255,140,30,0.5);
+    transform: scale(1.06);
+    box-shadow: 0 0 25px rgba(255,140,30,0.15);
+  }
+  .juice-pill:hover::after { opacity: 1; }
+
+  .juice-emoji { font-size: 26px; display: block; margin-bottom: 8px; }
+
+  .juice-name {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 13px;
+    letter-spacing: 0.06em;
+    color: var(--text);
+    white-space: nowrap;
+  }
+
+  /* ── ICED SECTION ── */
+  .iced-section {
+    background: linear-gradient(180deg, var(--black) 0%, #060810 50%, var(--black) 100%);
+  }
+
+  .iced-list {
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+    max-width: 480px;
+    margin: 0 auto;
+  }
+
+  .iced-item {
+    display: flex;
+    align-items: center;
+    gap: 18px;
+    padding: 20px 24px;
+    background: rgba(80,140,255,0.04);
+    border: 1px solid rgba(100,160,255,0.1);
+    border-radius: 14px;
+    transition: all 0.4s cubic-bezier(0.23,1,0.32,1);
+    position: relative;
+    overflow: hidden;
+  }
+
+  .iced-item::before {
+    content: '';
+    position: absolute;
+    left: 0; top: 0; bottom: 0;
+    width: 3px;
+    background: linear-gradient(to bottom, #7ab4ff, rgba(122,180,255,0.2));
+    border-radius: 0 2px 2px 0;
+    opacity: 0;
+    transition: opacity 0.4s;
+  }
+
+  .iced-item:hover {
+    border-color: rgba(100,160,255,0.35);
+    transform: translateX(6px);
+    box-shadow: 0 8px 30px rgba(0,0,0,0.3), 0 0 20px rgba(100,160,255,0.06);
+  }
+  .iced-item:hover::before { opacity: 1; }
+
+  .iced-emoji { font-size: 30px; flex-shrink: 0; }
+
+  .iced-name {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 20px;
+    font-weight: 600;
+    flex: 1;
+    color: var(--text);
+  }
+
+  .iced-badge {
+    font-size: 9px;
+    letter-spacing: 0.2em;
+    color: #7ab4ff;
+    text-transform: uppercase;
+    border: 1px solid rgba(122,180,255,0.3);
+    padding: 3px 8px;
+    border-radius: 20px;
+    white-space: nowrap;
+  }
+
+  /* ── FOOTER ── */
+  footer {
+    padding: 60px 24px 40px;
+    text-align: center;
+    border-top: 1px solid rgba(255,179,71,0.08);
+    position: relative;
+  }
+
+  .footer-logo {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 36px;
+    letter-spacing: 0.3em;
+    color: var(--neon-amber);
+    text-shadow: 0 0 20px rgba(255,179,71,0.4);
+    margin-bottom: 12px;
+  }
+
+  .footer-tagline {
+    font-family: 'Cormorant Garamond', serif;
+    font-style: italic;
+    font-size: 14px;
+    color: var(--muted);
+    margin-bottom: 32px;
+  }
+
+  .footer-meta {
+    font-size: 10px;
+    letter-spacing: 0.2em;
+    color: rgba(240,230,211,0.2);
+    text-transform: uppercase;
+  }
+
+  /* ── SCROLL REVEAL ── */
+  .reveal {
+    opacity: 0;
+    transform: translateY(30px);
+    transition: opacity 0.8s cubic-bezier(0.23,1,0.32,1), transform 0.8s cubic-bezier(0.23,1,0.32,1);
+  }
+  .reveal.visible {
+    opacity: 1;
+    transform: translateY(0);
+  }
+  .reveal-delay-1 { transition-delay: 0.1s; }
+  .reveal-delay-2 { transition-delay: 0.2s; }
+  .reveal-delay-3 { transition-delay: 0.3s; }
+  .reveal-delay-4 { transition-delay: 0.4s; }
+
+  /* ── NAV ── */
+  nav {
+    position: fixed;
+    top: 0; left: 0; right: 0;
+    z-index: 100;
+    padding: 18px 24px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    transition: all 0.4s;
+  }
+
+  nav.scrolled {
+    background: rgba(10,7,5,0.92);
+    backdrop-filter: blur(20px);
+    -webkit-backdrop-filter: blur(20px);
+    border-bottom: 1px solid rgba(255,179,71,0.08);
+  }
+
+  .nav-logo {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 22px;
+    letter-spacing: 0.3em;
+    color: var(--neon-amber);
+    text-shadow: 0 0 12px rgba(255,179,71,0.4);
+  }
+
+  .nav-links {
+    display: flex;
+    gap: 24px;
+    list-style: none;
+  }
+
+  .nav-links a {
+    font-size: 9px;
+    letter-spacing: 0.25em;
+    text-transform: uppercase;
+    color: var(--muted);
+    text-decoration: none;
+    transition: color 0.3s;
+  }
+  .nav-links a:hover { color: var(--neon-amber); }
+
+  /* Section ambient glow */
+  .glow-top {
+    position: absolute;
+    top: 0; left: 50%;
+    transform: translateX(-50%);
+    width: 300px; height: 1px;
+    background: linear-gradient(to right, transparent, rgba(255,179,71,0.3), transparent);
+  }
+
+  @media (max-width: 360px) {
+    .menu-grid, .mojito-grid { grid-template-columns: 1fr; }
+    .menu-card.wide { grid-column: 1; }
+  }
+</style>
+</head>
+<body>
+
+<div class="cursor" id="cursor"></div>
+<div class="cursor-ring" id="cursorRing"></div>
+
+<!-- NAV -->
+<nav id="nav">
+  <div class="nav-logo">HOME</div>
+  <ul class="nav-links">
+    <li><a href="#coffee">Coffee</a></li>
+    <li><a href="#mojitos">Mojito</a></li>
+    <li><a href="#juice">Juice</a></li>
+    <li><a href="#iced">Iced</a></li>
+  </ul>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-bg"></div>
+
+  <!-- Floating cup SVG -->
+  <div class="cup-icon">
+    <svg width="60" height="60" viewBox="0 0 60 60" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <ellipse cx="30" cy="42" rx="18" ry="4" fill="rgba(255,179,71,0.15)"/>
+      <rect x="14" y="24" width="32" height="20" rx="4" fill="rgba(255,179,71,0.08)" stroke="rgba(255,179,71,0.3)" stroke-width="1"/>
+      <path d="M46 28 Q54 28 54 34 Q54 40 46 40" stroke="rgba(255,179,71,0.3)" stroke-width="1.5" fill="none" stroke-linecap="round"/>
+      <ellipse cx="30" cy="24" rx="16" ry="3" fill="rgba(255,179,71,0.12)" stroke="rgba(255,179,71,0.25)" stroke-width="1"/>
+      <ellipse cx="30" cy="24" rx="10" ry="2" fill="rgba(100,50,20,0.6)"/>
+      <circle cx="30" cy="24" r="3" fill="rgba(255,179,71,0.4)"/>
+    </svg>
+  </div>
+
+  <!-- Steam -->
+  <div class="steam">
+    <span></span><span></span><span></span>
+  </div>
+
+  <div class="hero-content">
+    <p class="hero-eyebrow">Agadir · Maroc</p>
+    <h1 class="hero-title">
+      HOME<span>CAFE</span>
+    </h1>
+    <p class="hero-tagline">New Look &nbsp;•&nbsp; Same Irresistible Taste</p>
+  </div>
+
+  <div class="scroll-hint">
+    <span>Scroll</span>
+    <div class="scroll-line"></div>
+  </div>
+</section>
+
+<!-- COFFEE -->
+<section id="coffee">
+  <div class="glow-top"></div>
+  <p class="section-label reveal">Our Signature Blends</p>
+  <h2 class="section-title reveal">Coffee</h2>
+  <div class="section-divider reveal"><div class="divider-dot"></div></div>
+
+  <div class="menu-grid">
+    <div class="menu-card reveal reveal-delay-1">
+      <span class="card-emoji">☕</span>
+      <div class="card-name">Espresso</div>
+      <div class="card-price">12 dh</div>
+    </div>
+    <div class="menu-card reveal reveal-delay-2">
+      <span class="card-emoji">🤎</span>
+      <div class="card-name">Ness-Ness</div>
+      <div class="card-price">12 dh</div>
+    </div>
+    <div class="menu-card reveal reveal-delay-3">
+      <span class="card-emoji">🫧</span>
+      <div class="card-name">Cappuccino</div>
+      <div class="card-price">12 dh</div>
+    </div>
+    <div class="menu-card reveal reveal-delay-4">
+      <span class="card-emoji">🍶</span>
+      <div class="card-name">Cafe Crème</div>
+      <div class="card-price">12 dh</div>
+    </div>
+    <div class="menu-card wide reveal">
+      <span class="card-emoji">🌍</span>
+      <div class="card-name">Cafe Américain</div>
+      <div class="card-price">12 dh</div>
+    </div>
+  </div>
+</section>
+
+<!-- MOJITOS -->
+<section id="mojitos" class="mojito-section">
+  <div class="glow-top"></div>
+  <p class="section-label reveal">Handcrafted Refreshment</p>
+  <h2 class="section-title reveal">Mojitos</h2>
+  <div class="section-divider reveal"><div class="divider-dot"></div></div>
+
+  <div class="mojito-grid">
+    <div class="mojito-card reveal reveal-delay-1" data-color="blue">
+      <span class="card-emoji">💙</span>
+      <div class="card-name">Blue Mojito</div>
+      <div class="mojito-price">18 dh</div>
+    </div>
+    <div class="mojito-card reveal reveal-delay-2" data-color="red">
+      <span class="card-emoji">❤️</span>
+      <div class="card-name">Red Mojito</div>
+      <div class="mojito-price">18 dh</div>
+    </div>
+    <div class="mojito-card reveal reveal-delay-3">
+      <span class="card-emoji">🌿</span>
+      <div class="card-name">Classic Mojito</div>
+      <div class="mojito-price">18 dh</div>
+    </div>
+    <div class="mojito-card reveal reveal-delay-4" data-color="pink">
+      <span class="card-emoji">🫐</span>
+      <div class="card-name">Framboise Mojito</div>
+      <div class="mojito-price">18 dh</div>
+    </div>
+  </div>
+</section>
+
+<!-- FRESH JUICE -->
+<section id="juice" class="juice-section">
+  <div class="glow-top"></div>
+  <p class="section-label reveal">Pressed Fresh Daily</p>
+  <h2 class="section-title reveal">Fresh Juice</h2>
+  <div class="section-divider reveal"><div class="divider-dot"></div></div>
+
+  <div class="juice-strip reveal">
+    <div class="juice-pill">
+      <span class="juice-emoji">🍊</span>
+      <span class="juice-name">Orange</span>
+    </div>
+    <div class="juice-pill">
+      <span class="juice-emoji">🍌</span>
+      <span class="juice-name">Banane</span>
+    </div>
+    <div class="juice-pill">
+      <span class="juice-emoji">🥭</span>
+      <span class="juice-name">Mangue</span>
+    </div>
+    <div class="juice-pill">
+      <span class="juice-emoji">🥑</span>
+      <span class="juice-name">Avocat</span>
+    </div>
+    <div class="juice-pill">
+      <span class="juice-emoji">🍹</span>
+      <span class="juice-name">Panache</span>
+    </div>
+  </div>
+</section>
+
+<!-- ICED DRINKS -->
+<section id="iced" class="iced-section">
+  <div class="glow-top"></div>
+  <p class="section-label reveal">Stay Cool</p>
+  <h2 class="section-title reveal">Iced Drinks</h2>
+  <div class="section-divider reveal"><div class="divider-dot"></div></div>
+
+  <div class="iced-list">
+    <div class="iced-item reveal reveal-delay-1">
+      <span class="iced-emoji">🧊</span>
+      <span class="iced-name">Iced Coffee</span>
+      <span class="iced-badge">Iced</span>
+    </div>
+    <div class="iced-item reveal reveal-delay-2">
+      <span class="iced-emoji">☕</span>
+      <span class="iced-name">Cafe Glacé</span>
+      <span class="iced-badge">Iced</span>
+    </div>
+    <div class="iced-item reveal reveal-delay-3">
+      <span class="iced-emoji">🥛</span>
+      <span class="iced-name">Iced Coffee Latte</span>
+      <span class="iced-badge">Iced</span>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-logo">HOME CAFE</div>
+  <p class="footer-tagline">New Look • Same Irresistible Taste</p>
+  <p class="footer-meta">Agadir, Maroc &nbsp;·&nbsp; All Rights Reserved</p>
+</footer>
+
+<script>
+  // Cursor
+  const cursor = document.getElementById('cursor');
+  const ring = document.getElementById('cursorRing');
+  let mx = 0, my = 0, rx = 0, ry = 0;
+
+  document.addEventListener('mousemove', e => {
+    mx = e.clientX; my = e.clientY;
+    cursor.style.left = mx + 'px';
+    cursor.style.top  = my + 'px';
+  });
+
+  (function animRing() {
+    rx += (mx - rx) * 0.12;
+    ry += (my - ry) *.12;
+    ring.style.left = rx + 'px';
+    ring.style.top  = ry + 'px';
+    requestAnimationFrame(animRing);
+  })();
+
+  document.querySelectorAll('a, button, .menu-card, .mojito-card, .juice-pill, .iced-item').forEach(el => {
+    el.addEventListener('mouseenter', () => {
+      cursor.style.transform = 'translate(-50%, -50%) scale(2)';
+      ring.style.transform   = 'translate(-50%, -50%) scale(1.5)';
+      ring.style.borderColor = 'rgba(255,179,71,0.7)';
+    });
+    el.addEventListener('mouseleave', () => {
+      cursor.style.transform = 'translate(-50%, -50%) scale(1)';
+      ring.style.transform   = 'translate(-50%, -50%) scale(1)';
+      ring.style.borderColor = 'rgba(255,179,71,0.4)';
+    });
+  });
+
+  // Nav scroll
+  const nav = document.getElementById('nav');
+  window.addEventListener('scroll', () => {
+    nav.classList.toggle('scrolled', window.scrollY > 60);
+  });
+
+  // Scroll reveal
+  const revealEls = document.querySelectorAll('.reveal');
+  const obs = new IntersectionObserver(entries => {
+    entries.forEach(e => {
+      if (e.isIntersecting) {
+        e.target.classList.add('visible');
+        obs.unobserve(e.target);
+      }
+    });
+  }, { threshold: 0.12 });
+  revealEls.forEach(el => obs.observe(el));
+</script>
+</body>
+</html>
